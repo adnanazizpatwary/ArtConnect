@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_height="match_parent"
+        android:layout_width="match_parent" >
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefreshUserProfile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:background="@color/white"
+                    android:padding="16dp">
+                    <ImageView
+                        android:id="@+id/imageUserCover"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_cover_placeholder"
+                        android:background="@color/light_gray"
+                        android:contentDescription="@string/cover_photo"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="-45dp"
+                        android:paddingTop="8dp">
+                        <ImageView
+                            android:id="@+id/imageUserProfile"
+                            android:layout_width="90dp"
+                            android:layout_height="90dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_person"
+                            android:background="@drawable/circle_background"
+                            android:padding="4dp"
+                            android:contentDescription="@string/profile_image"
+                            />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginTop="20dp">
+                            <TextView
+                                android:id="@+id/textUserUsername"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="User Name"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"/>
+                            <TextView
+                                android:id="@+id/textUserBio"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="This is user's bio"
+                                android:textColor="@color/dark_gray"
+                                android:textSize="14sp"
+                                android:layout_marginTop="4dp"/>
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/buttonAddfriend"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Add Friend"
+                                android:layout_marginTop="8dp"/>
+
+                            <LinearLayout
+                                android:id="@+id/layoutAcceptDecline"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:visibility="gone"
+                                android:layout_marginTop="8dp">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnAccept"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Accept"
+                                    android:layout_marginEnd="8dp"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnDecline"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Decline"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+
+                            </LinearLayout>
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/buttonFollow"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Follow"
+                                android:layout_marginTop="8dp"/>
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/buttonBlockUser"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Block User"
+                                android:textColor="@android:color/white"
+                                android:backgroundTint="@color/red"
+                                android:layout_marginTop="8dp" />
+
+
+
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginTop="12dp">
+                        <TextView
+                            android:id="@+id/textUserPostCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Posts: 0"
+                            android:textStyle="bold"
+                            android:layout_marginEnd="16dp"/>
+                        <TextView
+                            android:id="@+id/textUserFollowers"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Followers: 0"
+                            android:textStyle="bold"
+                            android:layout_marginEnd="16dp"/>
+                        <TextView
+                            android:id="@+id/textUserFollowing"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Following: 0"
+                            android:textStyle="bold"/>
+
+                    </LinearLayout>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@color/light_gray"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="User's ArtWorks"
+                        android:textStyle="bold"
+                        android:layout_marginTop="12dp"/>
+                    <ProgressBar
+                        android:id="@+id/progressUserPost"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:visibility="gone"/>
+                    <TextView
+                        android:id="@+id/textEmptyUserPosts"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="No posts yet"
+                        android:textAlignment="center"
+                        android:visibility="gone"
+                        android:layout_marginTop="12dp"
+                        android:textColor="@color/dark_gray"/>
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerViewUserArtWorks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        app:spanCount="3"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"/>
+                </LinearLayout>
+            </ScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

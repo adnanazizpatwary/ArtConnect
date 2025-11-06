@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data>
+        <import type="android.view.View"/>
+        <import type="com.example.artconnect.PostModel"/>
+        <variable
+            name="post"
+            type="com.example.artconnect.PostModel"/>
+    </data>
+   <androidx.cardview.widget.CardView
+       android:layout_width="match_parent"
+       android:layout_height="wrap_content"
+       android:layout_margin="8dp"
+       android:elevation="4dp"
+       android:padding="8dp"
+       android:radius="10dp">
+       <LinearLayout
+
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:orientation="vertical"
+           android:padding="8dp"
+           >
+           <LinearLayout
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:orientation="horizontal"
+               android:gravity="center_vertical"
+               android:layout_marginBottom="6dp">
+               <ImageView
+                   android:id="@+id/imageUserProfile"
+                   android:layout_width="40dp"
+                   android:layout_height="40dp"
+                   android:src="@drawable/ic_person"
+                   android:scaleType="centerCrop"
+                   android:layout_marginEnd="8dp"
+                   android:visibility="@{post.userProfileUrl != null &amp;&amp; !post.userProfileUrl.isEmpty() ? View.VISIBLE : View.GONE}"
+                   />
+               <TextView
+                   android:id="@+id/textUsername"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:text="@{post.username}"
+                   android:textSize="16sp"
+                   android:textStyle="bold"/>
+
+           </LinearLayout>
+
+           <TextView
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:text="@{post.title}"
+               android:textSize="18sp"
+               android:textStyle="bold"
+               android:layout_marginBottom="4dp"
+               />
+           <TextView
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:text="@{post.description}"
+               android:textSize="15sp"
+               android:layout_marginBottom="4dp"/>
+           <ImageView
+               android:id="@+id/imagePost"
+               android:layout_width="match_parent"
+               android:layout_height="200dp"
+               android:scaleType="fitCenter"
+               android:src="@drawable/ic_image_placeholder"
+               android:visibility="@{post.imageUrl != null &amp;&amp; !post.imageUrl.isEmpty() ? View.VISIBLE : View.GONE}"/>
+           <TextView
+               android:id="@+id/textTimestamp"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:text="Timestamp"
+               android:textSize="12sp"
+               android:textColor="@android:color/darker_gray"
+               android:layout_marginTop="4dp"/>
+           <LinearLayout
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:orientation="horizontal"
+               android:gravity="start"
+               android:layout_marginTop="8dp">
+               <ImageButton
+                   android:id="@+id/btnLike"
+                   android:layout_width="40dp"
+                   android:layout_height="40dp"
+                   android:src="@drawable/ic_thumb_up"
+                   android:background="?attr/selectableItemBackgroundBorderless"
+                   android:contentDescription="Like"/>
+               <TextView
+                   android:id="@+id/textLikeCount"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:layout_gravity="center_vertical"
+                   android:layout_marginStart="4dp"
+                   android:text="0"/>
+               <ImageButton
+                   android:id="@+id/btnComment"
+                   android:layout_width="40dp"
+                   android:layout_height="40dp"
+                   android:src="@drawable/ic_comment"
+                   android:background="?attr/selectableItemBackgroundBorderless"
+                   android:layout_marginStart="16dp"
+                   android:contentDescription="Comment"/>
+
+           </LinearLayout>
+
+       </LinearLayout>
+   </androidx.cardview.widget.CardView>
+</layout>

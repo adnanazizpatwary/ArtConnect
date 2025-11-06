@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "171480587959",
+    "project_id": "artconnect-de5f4",
+    "storage_bucket": "artconnect-de5f4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:171480587959:android:10ea63e2a590473181f732",
+        "android_client_info": {
+          "package_name": "com.example.artconnect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBHuBNlsEiA5oqodkRr0VCMKkgbgquGbf8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
